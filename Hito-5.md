@@ -34,6 +34,7 @@ WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"')
 LOCATION 's3://s3-proyecto3-sd/refined/indicadores/casos_por_departamento/'
 TBLPROPERTIES ('skip.header.line.count'='1');
 ```
+Las demás querys se encuentran en `athena/query.sql`
 
 ### Validación
 - Se ejecutaron consultas sobre las tablas en Athena.

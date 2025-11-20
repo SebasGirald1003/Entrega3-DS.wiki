@@ -49,9 +49,9 @@ Se despliega una instancia **PostgreSQL db.t3.micro**, la cual contendrá las ta
 
 Cada tabla contiene al menos **1000 registros simulados**, y se validó la correcta inserción mediante herramientas como **DBeaver**.
 
-<img width="1845" height="846" alt="CreacionBD-RDS" src="https://github.com/user-attachments/assets/88d19de5-a821-4947-8d37-7778fde91d6c" />
+<img width="800" height="400" alt="CreacionBD-RDS" src="https://github.com/user-attachments/assets/88d19de5-a821-4947-8d37-7778fde91d6c" />
 
-<img width="1413" height="801" alt="GestionBD-BDBeaver" src="https://github.com/user-attachments/assets/dbe45b73-2829-4557-b029-25afffafd890" />
+<img width="800" height="400" alt="GestionBD-BDBeaver" src="https://github.com/user-attachments/assets/dbe45b73-2829-4557-b029-25afffafd890" />
 
 ### Verificación de la conexión
 Se probó la conectividad hacia la instancia RDS mediante:

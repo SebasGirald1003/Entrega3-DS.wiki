@@ -36,6 +36,10 @@ TBLPROPERTIES ('skip.header.line.count'='1');
 ```
 Las demás querys se encuentran en `athena/query.sql`
 
+### Vista de Athena
+
+![Athena1](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/AthenaQuerys.png)
+
 ### Validación
 - Se ejecutaron consultas sobre las tablas en Athena.
 - Se comprobó la integridad de los datos y su correspondencia con los indicadores generados por Spark.
@@ -64,6 +68,12 @@ Se desarrolló una **Función Lambda** que:
 }
 ```
 Ruta de acceso: https://tos5re76zbkdv7xacw4tmd3kne0hsjkv.lambda-url.us-east-1.on.aws/
+
+### Configuración Lambda Function
+
+![LambdaApi1](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/LambdaExposicionAPIConfig1.png)
+  
+![LambdaApi2](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/LambdaExposicionAPIConfig2.png)
 
 ### Integración
 - En AWS Academy no fue posible usar API Gateway directamente.

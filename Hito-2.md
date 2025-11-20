@@ -32,7 +32,7 @@ Orquesta la ejecución automática:
 Estructura utilizada:
 
 ```bash
-proyecto3-david/
+proyecto3/
 └── raw/
   └── covid_api/
       └── YYYY-MM-DD/
@@ -82,9 +82,7 @@ s3://proyecto3/raw/covid_api/2025-11-19/data.json
 ```bash
 /ingestion
     /lambda_api
-        lambda_handler.py
-        requirements.txt
-        README.md
+        lambda_function.py
 /emr
 /athena
 /api

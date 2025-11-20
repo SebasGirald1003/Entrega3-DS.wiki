@@ -10,6 +10,25 @@ Transformar y estandarizar los datos provenientes de múltiples fuentes, generan
 
 ---
 
+## Creación de EMR de forma automática
+
+```shell
+CLUSTER_ID=$(aws emr create-cluster \
+  --region $REGION \
+  --name "pipeline-proyecto3" \
+  --release-label emr-7.12.0 \
+  --applications Name=Spark \
+  --instance-type m5.xlarge \
+  --instance-count 3 \
+  --use-default-roles \
+  --ec2-attributes SubnetId=$SUBNET \
+  --auto-terminate \
+  --steps Type=CUSTOM_JAR,Name="ETL-step",ActionOnFailure=CONTINUE,Jar="command-runner.jar",Args=["spark-submit","--deploy-mode","client","--master","yarn","s3://s3-proyecto3-sd/scripts/etl/etl_step.py"] \
+        Type=CUSTOM_JAR,Name="ANALYTICS-step",ActionOnFailure=CONTINUE,Jar="command-runner.jar",Args=["spark-submit","--deploy-mode","client","--master","yarn","s3://s3-proyecto3-sd/scripts/etl/analytics_step.py"] \
+  --query "ClusterId" --output text)
+```
+Codigo completo en `emr/scripts/run.sh`
+
 ## Tareas Ejecutadas
 
 ### 1. Desarrollo del script Spark `etl_step.py`
@@ -30,26 +49,12 @@ El script Spark realiza las siguientes operaciones principales:
 Los conjuntos de datos se unen mediante:
 - Municipio
 - Departamento
-- Códigos estandarizados (si aplica)
+- Códigos dane
 
 > El resultado es una tabla consolidada con información limpia, uniforme y lista para análisis.
 
 #### Escritura de la salida optimizada
-El dataset final se almacena en formato **Parquet**, en la zona Trusted: s3://proyecto3/trusted/covid_merged/
-
-
----
-
-### 2. Creación del JSON del Step para EMR
-
-Se generó un archivo JSON que define:
-
-- El nombre del step  
-- El JAR y el comando con el script Spark  
-- El bucket de salida de logs  
-- La configuración para ejecución automática en EMR  
-
-Este JSON permite ejecutar el script a través de un **Step** sin necesidad de iniciar una notebook o un cluster manualmente.
+El dataset final se almacena en formato **CSV**, en la zona Trusted: s3://proyecto3/trusted/covid_merged/
 
 ---
 
@@ -60,7 +65,7 @@ Se realizaron pruebas:
 - Carga del Spark step desde la consola EMR.
 - Validación de logs (stdout / stderr) en Amazon EMR y CloudWatch.
 - Revisión de la carpeta `trusted/covid_merged/` para confirmar generación de datos.
-- Validación del esquema del Parquet usando Athena.
+- Validación del esquema del CSV usando Athena.
 
 ---
 
@@ -72,7 +77,6 @@ Para facilitar la ejecución sin intervenir manualmente en EMR:
 - El script invoca el **add-steps** del EMR automáticamente.
 - Reduce a un solo comando la ejecución del ETL diario o bajo demanda.
 
-
 ---
 
 ## Resultado Final del Hito 3
@@ -80,6 +84,7 @@ Para facilitar la ejecución sin intervenir manualmente en EMR:
 El sistema cuenta ahora con un proceso ETL estable, modular y escalable bajo EMR + Spark.  
 Los datos limpios y unificados en **`trusted/covid_merged/`** sirven como base para:
 
+- Analisis con SparkSQL
 - Modelos de machine learning  
 - Dashboards y análisis con Athena  
 - KPIs para fases posteriores  

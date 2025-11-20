@@ -1,8 +1,8 @@
-# Hito 5 — Exposición de Resultados (Athena + API)
+Exposición de Resultados (Athena + Function URL)
 
 ## Introducción
 
-Este hito aborda la fase de **exposición** de los datos analizados, permitiendo que los indicadores generados puedan ser accedidos por herramientas de consulta como **Athena** o por aplicaciones cliente mediante una **API REST**. Esto transforma el sistema en una verdadera arquitectura de datos accesible y reutilizable.
+Este hito aborda la fase de **exposición** de los datos analizados, permitiendo que los indicadores generados puedan ser accedidos por herramientas de consulta como **Athena** o por aplicaciones cliente mediante una **Function URL** de AWS Lambda. Esto transforma el sistema en una verdadera arquitectura de datos accesible y reutilizable.
 
 ---
 
@@ -22,7 +22,7 @@ Se creó una base de datos en Glue llamada `covid_db` y se registraron las sigui
 - `tasa_recuperacion`
 - `top_10_municipios`
 
-Cada tabla se definó en formato CSV con el siguiente esquema general:
+Cada tabla se definó con el siguiente esquema general:
 
 ```sql
 CREATE EXTERNAL TABLE IF NOT EXISTS covid_db.casos_por_departamento (
@@ -49,7 +49,7 @@ Publicar los resultados del análisis como una API REST para facilitar su integr
 
 ### Implementación
 
-Se desarrolló una **función Lambda** que:
+Se desarrolló una **Función Lambda** que:
 
 - Se conecta al bucket S3 `s3-proyecto3-sd`
 - Lee las carpetas refinadas en `refined/indicadores/`

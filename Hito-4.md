@@ -1,4 +1,4 @@
-# Hito 4 — Analítica con Spark SQL en EMR
+# Analítica con Spark SQL en EMR
 
 ## Introducción
 

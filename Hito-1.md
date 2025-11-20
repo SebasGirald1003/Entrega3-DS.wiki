@@ -16,24 +16,28 @@ El objetivo es dejar configurados todos los recursos base: almacenamiento, base 
 ---
 
 ## Estructura del bucket S3
-El bucket se construye con tres zonas, siguiendo la arquitectura de datos tipo lakehouse, y además tiene otras dos carpetas, **emr** donde se guardan los logs de cada cluster creado y **scripts** donde se guardan los scripts utilizados por los steps.
+El bucket se construye con tres zonas, siguiendo la arquitectura de datos tipo lakehouse, y además tiene otras tres carpetas necesarias para la implementación explicadas a continuación.
  
 ```bash
-proyecto3/
-  raw/
-  trusted/
-  refined/
+s3-proyecto3-sd/
+  athena/
   emr/
+  raw/
+  refined/
   scripts/
+  trusted/
 ```
 
 Cada carpeta representará una etapa del ciclo de vida de los datos:
 
-- **raw/**: datos sin procesar provenientes de API y RDS.  
-- **trusted/**: datos limpios estandarizados mediante Spark.  
+- **athena/**: guarda las consultas realizadas a la base de datos `covid_db` con los datos refinados.
+- **emr/**: guarda los logs de todos los emr creados de manera automática por el script.
+- **raw/**: datos sin procesar provenientes de API y RDS.   
 - **refined/**: resultados finales e indicadores listos para análisis y consumo.
+- **scripts/**: almacena scripts de python usados por los diferentes servicios: AWS Lambda y AWS Glue.
+- **trusted/**: datos limpios estandarizados mediante Spark. 
 
-<img width="1000" height="500" alt="CreacionBucketS3" src="https://github.com/user-attachments/assets/d78766d1-a41b-4be5-8f80-7ef5f9c9a501" />
+![S3](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/CreacionBucketS3.png)
 
 ---
 
@@ -62,19 +66,14 @@ Se probó la conectividad hacia la instancia RDS mediante:
   ```sql
   SELECT * FROM municipios LIMIT 5;
 
+## Security Groups
+Estos SG serán importantes para más adelante
+### Security Group 1: 
+A este pertenecen el S3, RDS y otros servicios utilizados
+  
+![SG1](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/SecurityGroup1.png)
 
-## Organización del repositorio GitHub
-
-El repositorio queda estructurado para soportar todas las fases del proyecto:
-
-```bash
-/ingestion
-    /lambda_api
-    /glue_rds
-/emr
-    /steps
-    /scripts
-/athena
-/api
-README.md
-```
+### Security Group 2: 
+Este es el security group del EMR Master (Ya configurado gracias al laboratorio 3), utilizado por cada EMR creado automaticamente. Los EMR también utilizan como grupo secundario el Security Group 1.
+  
+![SG2](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/SecurityGroup2.png)

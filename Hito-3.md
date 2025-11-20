@@ -6,7 +6,7 @@ Toda la lógica de transformación se ejecuta en **Amazon EMR** mediante un **Sp
 ---
 
 ## Objetivo del Hito
-Transformar y estandarizar los datos provenientes de múltiples fuentes, generando un dataset unificado y optimizado en formato **Parquet**, listo para consultas analíticas y consumo en fases posteriores.
+Transformar y estandarizar los datos provenientes de múltiples fuentes, generando un dataset unificado y optimizado en formato **CSV**, listo para consultas analíticas y consumo en fases posteriores.
 
 ---
 

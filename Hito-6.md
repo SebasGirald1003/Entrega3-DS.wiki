@@ -16,7 +16,7 @@ Este hito marca la culminación del proyecto, integrando todos los componentes e
 
 ## Script de Automatización `run.sh`
 
-El archivo `run.sh` orquesta todas las tareas del pipeline:
+El archivo `emr/scripts/run.sh` orquesta todas las tareas del pipeline:
 
 ### 1. Limpieza de datos previos
 - Elimina las carpetas `raw/`, `trusted/` y `refined/` del bucket S3.

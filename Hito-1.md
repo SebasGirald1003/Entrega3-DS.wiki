@@ -1,5 +1,4 @@
-# README — Hito 1  
-## Preparación del Entorno
+# Preparación del Entorno
 
 ## Introducción
 Este primer hito corresponde a la preparación completa del entorno técnico que permitirá construir posteriormente el pipeline batch de datos para el análisis de COVID-19 en Colombia.
@@ -10,20 +9,22 @@ El objetivo es dejar configurados todos los recursos base: almacenamiento, base 
 
 ## Objetivos del Hito
 - Crear un bucket S3 con la estructura inicial del proyecto.  
-- Crear y configurar una base de datos en RDS (PostgreSQL o MySQL).  
+- Crear y configurar una base de datos en RDS (PostgreSQL).  
 - Insertar datos complementarios y validar la conexión.  
 - Organizar la estructura del repositorio GitHub para soportar el pipeline completo.
 
 ---
 
 ## Estructura del bucket S3
-El bucket se construye con tres zonas, siguiendo la arquitectura de datos tipo lakehouse:
-
+El bucket se construye con tres zonas, siguiendo la arquitectura de datos tipo lakehouse, y además tiene otras dos carpetas, **emr** donde se guardan los logs de cada cluster creado y **scripts** donde se guardan los scripts utilizados por los steps.
+ 
 ```bash
 proyecto3/
   raw/
   trusted/
   refined/
+  emr/
+  scripts/
 ```
 
 Cada carpeta representará una etapa del ciclo de vida de los datos:
@@ -75,5 +76,5 @@ El repositorio queda estructurado para soportar todas las fases del proyecto:
     /scripts
 /athena
 /api
-/documentation
 README.md
+```

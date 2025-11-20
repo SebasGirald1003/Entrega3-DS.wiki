@@ -27,7 +27,7 @@ CLUSTER_ID=$(aws emr create-cluster \
         Type=CUSTOM_JAR,Name="ANALYTICS-step",ActionOnFailure=CONTINUE,Jar="command-runner.jar",Args=["spark-submit","--deploy-mode","client","--master","yarn","s3://s3-proyecto3-sd/scripts/etl/analytics_step.py"] \
   --query "ClusterId" --output text)
 ```
-Codigo completo en `emr/scripts/run.sh`
+Codigo completo en `run.sh`
 
 ## Tareas Ejecutadas
 

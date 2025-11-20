@@ -63,6 +63,7 @@ Se desarrolló una **función Lambda** que:
   ...
 }
 ```
+Ruta de acceso: https://tos5re76zbkdv7xacw4tmd3kne0hsjkv.lambda-url.us-east-1.on.aws/
 
 ### Integración
 - En AWS Academy no fue posible usar API Gateway directamente.

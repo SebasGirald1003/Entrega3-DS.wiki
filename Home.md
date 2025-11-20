@@ -32,7 +32,7 @@ Cada carpeta representará una etapa del ciclo de vida de los datos:
 - **trusted/**: datos limpios estandarizados mediante Spark.  
 - **refined/**: resultados finales e indicadores listos para análisis y consumo.
 
-<img width="1862" height="842" alt="CreacionBucketS3" src="https://github.com/user-attachments/assets/d78766d1-a41b-4be5-8f80-7ef5f9c9a501" />
+<img width="1000" height="500" alt="CreacionBucketS3" src="https://github.com/user-attachments/assets/d78766d1-a41b-4be5-8f80-7ef5f9c9a501" />
 
 ---
 

@@ -22,6 +22,11 @@ La función Lambda:
 - Crea la ruta dinámica: s3://proyecto3/raw/covid_api/YYYY-MM-DD/data.csv
 - Guarda los datos sin procesar en la zona RAW.
 
+### Configuración Lambda Function
+![LambdaExtraccionAPIConfig1](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/LambdaExtraccionAPIConfig1.png)
+  
+El codigo utilizado para esta Lambda está ubicado en `ingestion/lambda_api/lambda_function_ingest.py`
+
 ### Zona RAW en S3
 Estructura utilizada:
 
@@ -64,6 +69,18 @@ Extraer únicamente los datos nuevos o modificados desde RDS, evitando cargas co
 - Incluye por defecto los **drivers para RDS**.
 - Es 100% compatible con scripts simples de ingesta.
 - Ideal para pipelines **asíncronos** sin necesidad de Spark.
+
+### Configuración Job AWS Glue
+
+![Glue1](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/GlueJobConfig1.png)
+  
+![Glue2](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/GlueJobConfig2.png)
+  
+![Glue3](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/GlueJobConfig3.png)
+  
+![Glue4](https://github.com/SebasGirald1003/Entrega3-DS/blob/main/media/GlueJobConfig4.png)
+  
+El codigo utilizado para este Job está ubicado en `ingestion/glue_rds/job-rds-to-s3.py`
 
 ### Resultados 
 - Los datos de RDS comienzan a poblar la capa **raw** del Data Lake.

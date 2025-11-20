@@ -32,7 +32,7 @@ Cada carpeta representará una etapa del ciclo de vida de los datos:
 - **trusted/**: datos limpios estandarizados mediante Spark.  
 - **refined/**: resultados finales e indicadores listos para análisis y consumo.
 
-![alt text](../media/CreacionBucketS3.png)
+<img width="1862" height="842" alt="CreacionBucketS3" src="https://github.com/user-attachments/assets/d78766d1-a41b-4be5-8f80-7ef5f9c9a501" />
 
 ---
 
@@ -49,9 +49,9 @@ Se despliega una instancia **PostgreSQL db.t3.micro**, la cual contendrá las ta
 
 Cada tabla contiene al menos **1000 registros simulados**, y se validó la correcta inserción mediante herramientas como **DBeaver**.
 
-![alt text](../media/CreacionBD-RDS.png)
+<img width="1845" height="846" alt="CreacionBD-RDS" src="https://github.com/user-attachments/assets/88d19de5-a821-4947-8d37-7778fde91d6c" />
 
-![alt text](../media/GestionBD-BDBeaver.png)
+<img width="1413" height="801" alt="GestionBD-BDBeaver" src="https://github.com/user-attachments/assets/dbe45b73-2829-4557-b029-25afffafd890" />
 
 ### Verificación de la conexión
 Se probó la conectividad hacia la instancia RDS mediante:

@@ -20,7 +20,7 @@ El objetivo es dejar configurados todos los recursos base: almacenamiento, base 
 El bucket se construye con tres zonas, siguiendo la arquitectura de datos tipo lakehouse:
 
 ```bash
-proyecto3-david/
+proyecto3/
   raw/
   trusted/
   refined/

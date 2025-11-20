@@ -20,7 +20,7 @@ El objetivo es dejar configurados todos los recursos base: almacenamiento, base 
 El bucket se construye con tres zonas, siguiendo la arquitectura de datos tipo lakehouse:
 
 ```bash
-proyecto3/
+proyecto3-david/
   raw/
   trusted/
   refined/
@@ -31,6 +31,8 @@ Cada carpeta representará una etapa del ciclo de vida de los datos:
 - **raw/**: datos sin procesar provenientes de API y RDS.  
 - **trusted/**: datos limpios estandarizados mediante Spark.  
 - **refined/**: resultados finales e indicadores listos para análisis y consumo.
+
+![alt text](../media/CreacionBucketS3.png)
 
 ---
 
@@ -46,6 +48,10 @@ Se despliega una instancia **PostgreSQL db.t3.micro**, la cual contendrá las ta
 - covid_extra (tabla simulada con datos adicionales)
 
 Cada tabla contiene al menos **1000 registros simulados**, y se validó la correcta inserción mediante herramientas como **DBeaver**.
+
+![alt text](../media/CreacionBD-RDS.png)
+
+![alt text](../media/GestionBD-BDBeaver.png)
 
 ### Verificación de la conexión
 Se probó la conectividad hacia la instancia RDS mediante:

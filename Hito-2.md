@@ -1,4 +1,4 @@
-# Hito 2 — Ingesta Automática hacia S3 (RAW)
+# Ingesta Automática hacia S3 (RAW)
 
 ## Introducción
 El Hito 2 implementa la primera etapa funcional del pipeline batch: la captura automática de datos desde la API oficial de COVID-19 en Colombia y su almacenamiento en la zona RAW del bucket S3. Es un componente crítico porque suministra los datos base utilizados en las siguientes fases de procesamiento y análisis.

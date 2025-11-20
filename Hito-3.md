@@ -1,4 +1,4 @@
-# HITO 3 — Procesamiento ETL en EMR
+# Procesamiento ETL en EMR
 
 Este hito marca el inicio de la fase **Trusted** dentro del Data Lake. Aquí realizamos la limpieza, normalización y unificación de los datos provenientes de las capas RAW: **API COVID** y **RDS**.  
 Toda la lógica de transformación se ejecuta en **Amazon EMR** mediante un **Spark Step**.

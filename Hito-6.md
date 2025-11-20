@@ -1,4 +1,4 @@
-# Hito 6 — Automatización Total del Pipeline
+# Automatización Total del Pipeline
 
 ## Introducción
 
@@ -30,7 +30,7 @@ El archivo `run.sh` orquesta todas las tareas del pipeline:
 - Guarda los datos en CSV en `s3://s3-proyecto3-sd/raw/rds/`.
 
 ### 4. Procesamiento en Amazon EMR
-- Crea un clúster EMR con 3 instancias `m5.xlarge`.
+- Crea un clúster EMR con 2 instancias `m5.xlarge`.
 - Ejecuta 2 steps en secuencia:
   - `etl_step.py`: limpia y unifica los datos (RAW → TRUSTED).
   - `analytics_step.py`: genera indicadores analíticos (TRUSTED → REFINED).
@@ -39,6 +39,9 @@ El archivo `run.sh` orquesta todas las tareas del pipeline:
 ### 5. Exposición mediante Lambda Function URL
 - Invoca una función Lambda que publica los indicadores como JSON.
 - Accede a los archivos en `refined/indicadores/` para construir la respuesta.
+
+### 6. Exposición de la URL de acceso a los datos
+- Al final muestra la URL en la que está el json accesible de manera pública.
 
 ---
 
@@ -55,7 +58,8 @@ El archivo `run.sh` orquesta todas las tareas del pipeline:
 El sistema puede ejecutarse desde una sola terminal mediante:
 
 ```bash
-bash run.sh
+chmod +x run.sh
+./run.sh
 ```
 
 Esto activa un flujo completo que simula un ciclo real de ingesta, procesamiento y visualización de datos en una arquitectura batch moderna. Esta automatización demuestra la madurez y cohesión del proyecto final.
